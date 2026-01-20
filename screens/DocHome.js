@@ -13,8 +13,8 @@ import {
 import { useNavigation } from "@react-navigation/native";
 import FrameComponent from "../components/FrameComponent";
 import { Color, FontFamily, Padding, Border, FontSize } from "../GlobalStyles";
-import {signOut} from 'firebase/auth'
-import {auth} from '../firebase'
+import { signOut } from 'firebase/auth'
+import { auth } from '../firebase'
 
 const DocHome = () => {
   const navigation = useNavigation();
@@ -22,12 +22,12 @@ const DocHome = () => {
   const signOutof = () => {
     signOut(auth).then(() => {
       console.log("Sign out!")
-      navigation.navigate("SignUp")
+      navigation.navigate("Login")
     }).catch((error) => {
-    console.log(error);
+      console.log(error);
     });
-}
-  
+  }
+
 
   return (
     <ScrollView

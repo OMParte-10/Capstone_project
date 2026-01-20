@@ -1,9 +1,9 @@
 const Stack = createNativeStackNavigator();
 import * as React from "react";
-import {  StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { NavigationContainer } from "@react-navigation/native";
 import { useFonts } from "expo-font";
-import SignUpIcon from "./screens/SignUpIcon";
+import PatientSignUp from "./screens/PatientSignUp";
 import PatientProfile from "./screens/PatientProfile";
 import DoctorsCalendar from "./screens/DoctorsCalendar";
 import DoctorsProfile from "./screens/DoctorsProfile";
@@ -11,10 +11,10 @@ import DoctorsList from "./screens/DoctorsList";
 import DocCalendar from "./screens/DocCalendar";
 import DocHome from "./screens/DocHome";
 import PatientHome from "./screens/PatientHome";
-import DocLoginIcon from "./screens/DocLoginIcon";
-import LoginIcon from "./screens/LoginIcon";
-import DocSignupFormIcon from "./screens/DocSignupFormIcon";
-import DocSignUpIcon from "./screens/DocSignUpIcon";
+import DocLogin from "./screens/DocLogin";
+import PatientLogin from "./screens/PatientLogin";
+import DocSignupForm from "./screens/DocSignupForm";
+import DocSignUp from "./screens/DocSignUp";
 import Chats1 from "./components/Chats1";
 import Chats from "./components/Chats";
 import Contacts3 from "./components/Contacts3";
@@ -32,7 +32,6 @@ import {
 } from "react-native";
 
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import DetailScreen from "./screens/DetailScreen";
 import HomeScreen from "./screens/PatientHome";
 
 const Tab = createBottomTabNavigator();
@@ -130,13 +129,13 @@ const App = () => {
       <NavigationContainer>
         {hideSplashScreen ? (
           <Stack.Navigator
-            initialRouteName="HomeScreen"
+            initialRouteName="Login"
             screenOptions={{ headerShown: false }}
           >
             <Stack.Screen name="BottomTabsRoot" component={BottomTabsRoot} />
             <Stack.Screen
               name="SignUp"
-              component={SignUpIcon}
+              component={PatientSignUp}
               options={{ headerShown: false }}
             />
             <Stack.Screen
@@ -161,39 +160,23 @@ const App = () => {
             />
             <Stack.Screen
               name="DocLogin"
-              component={DocLoginIcon}
+              component={DocLogin}
               options={{ headerShown: false }}
             />
             <Stack.Screen
               name="Login"
-              component={LoginIcon}
+              component={PatientLogin}
               options={{ headerShown: false }}
             />
             <Stack.Screen
               name="DocSignupForm"
-              component={DocSignupFormIcon}
+              component={DocSignupForm}
               options={{ headerShown: false }}
             />
             <Stack.Screen
               name="DocSignUp"
-              component={DocSignUpIcon}
+              component={DocSignUp}
               options={{ headerShown: false }}
-            />
-             <Stack.Screen name="HomeScreen" component={HomeScreen} />
-            <Stack.Screen
-              name="Details"
-              component={DetailScreen}
-              options={({ navigation }) => ({
-                headerShown: true,
-                headerLeft: () => (
-                  <TouchableOpacity onPress={() => navigation.goBack()}>
-                    <Text style={styles.backButton}>Back</Text>
-                  </TouchableOpacity>
-                ),
-                headerTitle: '',
-                headerStyle: { backgroundColor: 'white' },
-                headerTintColor: 'orange',
-              })}
             />
           </Stack.Navigator>
         ) : null}
